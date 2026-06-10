@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My IP</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    .container {
+      text-align: center;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin: 0 0 0.5rem;
+    }
+    .ip {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #38bdf8;
+      letter-spacing: 0.05em;
+    }
+    .location {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Your IP Address</h1>
+    <div id="ip" class="ip loading">...</div>
+    <div id="location" class="location loading">Loading location...</div>
+  </div>
+
+  <script>
+    fetch('https://ipwho.is/')
+      .then(r => r.json())
+      .then(d => {
+        const ipEl = document.getElementById('ip');
+        const locEl = document.getElementById('location');
+        ipEl.textContent = d.ip;
+        locEl.textContent = [d.city, d.region, d.country].filter(Boolean).join(', ');
+      })
+      .catch(() => {
+        document.getElementById('ip').textContent = 'unavailable';
+        document.getElementById('location').textContent = 'unavailable';
+      });
+  </script>
+</body>
+</html>
